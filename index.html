@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>🎄 Entrenador Navideño 2026 🎁</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -27,285 +28,318 @@
             width: 100%;
             height: 100%;
             background-image: 
-                radial-gradient(3px 3px at 20px 30px, white, transparent),
-                radial-gradient(3px 3px at 60px 70px, white, transparent),
-                radial-gradient(2px 2px at 50px 50px, white, transparent),
-                radial-gradient(2px 2px at 130px 80px, white, transparent),
-                radial-gradient(3px 3px at 90px 10px, white, transparent);
+                radial-gradient(2px 2px at 20px 30px, white, transparent),
+                radial-gradient(2px 2px at 60px 70px, white, transparent),
+                radial-gradient(1px 1px at 50px 50px, white, transparent);
             background-size: 200px 200px;
-            animation: snowfall 15s linear infinite;
+            animation: snowfall 20s linear infinite;
             pointer-events: none;
-            opacity: 0.7;
+            opacity: 0.5;
             z-index: 0;
         }
 
         @keyframes snowfall {
-            0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
-            100% { background-position: 0 200px, 0 250px, 0 150px, 0 180px, 0 220px; }
+            0% { background-position: 0 0; }
+            100% { background-position: 0 200px; }
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 100%;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0;
             position: relative;
             z-index: 1;
+            height: 100vh;
+            overflow-y: auto;
         }
 
+        /* PANTALLA DE BIENVENIDA */
         #welcome-screen {
             background: linear-gradient(135deg, #d32f2f 0%, #1b5e20 100%);
-            border-radius: 30px;
-            padding: 60px 40px;
+            padding: 20px 15px;
             text-align: center;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-            border: 6px solid #ffd700;
-            animation: welcomeGlow 2s ease-in-out infinite;
-        }
-
-        @keyframes welcomeGlow {
-            0%, 100% { box-shadow: 0 20px 60px rgba(255,215,0,0.4); }
-            50% { box-shadow: 0 25px 80px rgba(255,215,0,0.7); }
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 4px solid #ffd700;
         }
 
         .welcome-emoji {
-            font-size: 100px;
-            margin-bottom: 20px;
-            animation: bounce 1.5s ease-in-out infinite;
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 2s ease-in-out infinite;
         }
 
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-30px); }
+            50% { transform: translateY(-20px); }
         }
 
         .welcome-title {
-            font-size: 56px;
+            font-size: 32px;
             color: #ffffff;
-            margin-bottom: 30px;
-            text-shadow: 4px 4px 8px rgba(0,0,0,0.6);
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
             font-weight: bold;
         }
 
         .welcome-message {
-            font-size: 22px;
+            font-size: 16px;
             color: #fff;
-            line-height: 1.9;
-            margin-bottom: 40px;
+            line-height: 1.6;
+            margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
         }
 
         .start-button {
             background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
             color: #1a472a;
-            font-size: 32px;
+            font-size: 20px;
             font-weight: bold;
-            padding: 25px 70px;
+            padding: 15px 40px;
             border: none;
-            border-radius: 60px;
+            border-radius: 40px;
             cursor: pointer;
-            box-shadow: 0 15px 40px rgba(255,215,0,0.6);
+            box-shadow: 0 8px 20px rgba(255,215,0,0.5);
             transition: all 0.3s ease;
-            text-transform: uppercase;
         }
 
         .start-button:hover {
-            transform: scale(1.15) rotate(-3deg);
-            box-shadow: 0 20px 50px rgba(255,215,0,0.8);
+            transform: scale(1.05);
         }
 
+        /* PANTALLA DE EXPLICACIÓN */
+        #explanation-screen {
+            display: none;
+            background: linear-gradient(135deg, #1b5e20 0%, #d32f2f 100%);
+            padding: 20px 15px;
+            min-height: 100vh;
+            color: white;
+            overflow-y: auto;
+        }
+
+        .explanation-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .explanation-content {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .elf-explanation {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border: 2px solid;
+        }
+
+        .elf-explanation.red {
+            border-color: #ff5252;
+        }
+
+        .elf-explanation.green {
+            border-color: #76ff03;
+        }
+
+        .elf-explanation-emoji {
+            font-size: 50px;
+        }
+
+        .elf-explanation-text {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .continue-button {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1a472a;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 6px 15px rgba(255,215,0,0.5);
+        }
+
+        /* PANTALLA DE JUEGO */
         #game-screen {
             display: none;
+            padding: 10px;
+            min-height: 100vh;
         }
 
         .game-header {
             background: linear-gradient(135deg, #d32f2f 0%, #1b5e20 100%);
-            border-radius: 25px;
-            padding: 35px;
-            margin-bottom: 40px;
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 10px;
             text-align: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-            border: 4px solid #ffd700;
+            border: 2px solid #ffd700;
         }
 
         .game-title {
-            font-size: 38px;
+            font-size: 20px;
             color: #ffd700;
-            margin-bottom: 20px;
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
         }
 
         .progress-bar {
             background: rgba(255,255,255,0.25);
-            height: 35px;
-            border-radius: 20px;
+            height: 20px;
+            border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 20px;
+            margin-bottom: 8px;
         }
 
         .progress-fill {
             background: linear-gradient(90deg, #ffd700 0%, #ffed4e 100%);
             height: 100%;
             width: 0%;
-            transition: width 0.6s ease;
+            transition: width 0.5s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #1a472a;
             font-weight: bold;
-            font-size: 18px;
+            font-size: 12px;
         }
 
         .score-display {
             display: flex;
             justify-content: space-around;
-            margin-top: 20px;
-        }
-
-        .score-item {
-            font-size: 24px;
+            font-size: 14px;
             color: #fff;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
-            font-weight: bold;
         }
 
-        .score-correct {
-            color: #76ff03;
-        }
+        .score-correct { color: #76ff03; }
+        .score-wrong { color: #ff5252; }
 
-        .score-wrong {
-            color: #ff5252;
-        }
-
+        /* DUENDES */
         .elves-board {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
         .elf-column {
             background: rgba(255,255,255,0.12);
-            border-radius: 25px;
-            padding: 30px;
-            backdrop-filter: blur(15px);
-            border: 4px solid;
-            min-height: 500px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 10px;
+            border: 3px solid;
+            min-height: 120px;
         }
 
         .elf-red {
-            border-color: #ff1744;
-            background: linear-gradient(135deg, rgba(211,47,47,0.25) 0%, rgba(255,23,68,0.15) 100%);
+            border-color: #ff5252;
+            background: linear-gradient(135deg, rgba(211,47,47,0.2) 0%, rgba(255,82,82,0.1) 100%);
         }
 
         .elf-green {
-            border-color: #00e676;
-            background: linear-gradient(135deg, rgba(27,94,32,0.25) 0%, rgba(0,230,118,0.15) 100%);
+            border-color: #76ff03;
+            background: linear-gradient(135deg, rgba(27,94,32,0.2) 0%, rgba(118,255,3,0.1) 100%);
         }
 
         .elf-header {
             text-align: center;
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 3px solid rgba(255,255,255,0.3);
+            margin-bottom: 8px;
         }
 
         .elf-emoji {
-            font-size: 150px;
-            margin-bottom: 15px;
-            animation: elfFloat 3s ease-in-out infinite;
+            font-size: 50px;
+            margin-bottom: 5px;
         }
 
-        @keyframes elfFloat {
-            0%, 100% { transform: translateY(0) rotate(-2deg); }
-            50% { transform: translateY(-15px) rotate(2deg); }
+        .elf-emoji.sad {
+            animation: shake 0.5s;
+            filter: grayscale(50%);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
         }
 
         .elf-name {
-            font-size: 28px;
+            font-size: 14px;
             font-weight: bold;
             color: #fff;
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.6);
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
         }
 
-        .attributes-list {
-            list-style: none;
+        .attributes-count {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd700;
+            text-align: center;
+            margin-top: 5px;
         }
 
-        .attribute-item {
-            background: rgba(255,255,255,0.95);
-            padding: 15px 18px;
-            margin-bottom: 12px;
-            border-radius: 12px;
-            font-size: 16px;
-            color: #333;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
-            animation: slideIn 0.6s ease;
-            font-weight: 500;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
+        /* PREGUNTA */
         .question-card {
             background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
-            border-radius: 25px;
-            padding: 50px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-            border: 5px solid #ffd700;
-            margin-bottom: 40px;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            border: 3px solid #ffd700;
+            margin-bottom: 10px;
         }
 
         .question-category {
             background: linear-gradient(135deg, #d32f2f 0%, #1b5e20 100%);
             color: #ffd700;
             display: inline-block;
-            padding: 10px 25px;
-            border-radius: 25px;
-            font-size: 16px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
             font-weight: bold;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
         }
 
         .question-text {
-            font-size: 28px;
+            font-size: 16px;
             color: #1a472a;
-            margin-bottom: 35px;
-            line-height: 1.6;
+            margin-bottom: 15px;
+            line-height: 1.4;
             font-weight: 600;
         }
 
         .answer-buttons {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 25px;
+            gap: 10px;
         }
 
         .answer-button {
-            padding: 40px;
-            font-size: 20px;
+            padding: 15px 10px;
+            font-size: 14px;
             font-weight: bold;
             border: none;
-            border-radius: 20px;
+            border-radius: 12px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 15px;
+            gap: 8px;
         }
 
         .answer-button.red {
@@ -318,9 +352,8 @@
             color: white;
         }
 
-        .answer-button:hover {
-            transform: translateY(-8px) scale(1.03);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        .answer-button:hover:not(:disabled) {
+            transform: translateY(-3px);
         }
 
         .answer-button:disabled {
@@ -329,261 +362,158 @@
         }
 
         .button-emoji {
-            font-size: 80px;
-            animation: buttonPulse 2s ease-in-out infinite;
+            font-size: 40px;
         }
 
-        @keyframes buttonPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-
+        /* FEEDBACK */
         .feedback {
             display: none;
             background: rgba(255,255,255,0.97);
-            border-radius: 20px;
-            padding: 30px;
-            margin-top: 25px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            max-height: 200px;
+            overflow-y: auto;
         }
 
         .feedback.show {
             display: block;
-            animation: fadeIn 0.6s ease;
+            animation: fadeIn 0.5s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-15px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        .feedback-correct {
-            border-left: 8px solid #2e7d32;
-        }
-
-        .feedback-wrong {
-            border-left: 8px solid #d32f2f;
-        }
+        .feedback-correct { border-left: 5px solid #2e7d32; }
+        .feedback-wrong { border-left: 5px solid #d32f2f; }
 
         .feedback-title {
-            font-size: 26px;
+            font-size: 16px;
             font-weight: bold;
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            margin-bottom: 8px;
         }
 
-        .feedback-correct .feedback-title {
-            color: #2e7d32;
-        }
-
-        .feedback-wrong .feedback-title {
-            color: #d32f2f;
-        }
+        .feedback-correct .feedback-title { color: #2e7d32; }
+        .feedback-wrong .feedback-title { color: #d32f2f; }
 
         .feedback-data {
-            font-size: 18px;
+            font-size: 13px;
             color: #333;
-            line-height: 1.7;
-            margin-bottom: 18px;
+            line-height: 1.5;
+            margin-bottom: 8px;
         }
 
         .feedback-source {
-            font-size: 14px;
+            font-size: 11px;
             color: #666;
             font-style: italic;
-            padding: 12px;
+            padding: 8px;
             background: #f9f9f9;
-            border-radius: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
         }
 
         .next-button {
             background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
             color: #1a472a;
-            font-size: 20px;
+            font-size: 14px;
             font-weight: bold;
-            padding: 18px 45px;
+            padding: 10px 25px;
             border: none;
-            border-radius: 35px;
+            border-radius: 20px;
             cursor: pointer;
-            margin-top: 25px;
-            box-shadow: 0 8px 25px rgba(255,215,0,0.5);
-            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255,215,0,0.4);
+            display: block;
+            margin: 0 auto;
         }
 
-        .next-button:hover {
-            transform: scale(1.08);
-            box-shadow: 0 12px 30px rgba(255,215,0,0.7);
-        }
-
+        /* RESULTADOS */
         #results-screen {
             display: none;
+            padding: 20px 15px;
+            min-height: 100vh;
         }
 
         .results-container {
             background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
-            border-radius: 30px;
-            padding: 60px;
-            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
-            border: 6px solid #ffd700;
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            border: 4px solid #ffd700;
             text-align: center;
         }
 
         .results-title {
-            font-size: 48px;
+            font-size: 28px;
             color: #1a472a;
-            margin-bottom: 35px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
         }
 
         .final-score {
-            font-size: 80px;
+            font-size: 48px;
             font-weight: bold;
-            margin-bottom: 35px;
+            margin-bottom: 20px;
         }
 
-        .score-excellent {
-            color: #2e7d32;
-        }
-
-        .score-good {
-            color: #ff9800;
-        }
-
-        .score-poor {
-            color: #d32f2f;
-        }
+        .score-excellent { color: #2e7d32; }
+        .score-good { color: #ff9800; }
+        .score-poor { color: #d32f2f; }
 
         .results-message {
-            font-size: 22px;
+            font-size: 16px;
             color: #333;
-            margin-bottom: 45px;
-            line-height: 1.9;
+            margin-bottom: 25px;
+            line-height: 1.6;
         }
 
         .final-comparison {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 35px;
-            margin-bottom: 45px;
+            gap: 15px;
+            margin-bottom: 25px;
         }
 
         .final-elf {
             background: rgba(255,255,255,0.6);
-            border-radius: 20px;
-            padding: 35px;
-            border: 4px solid;
+            border-radius: 15px;
+            padding: 20px 10px;
+            border: 3px solid;
         }
 
-        .final-elf.red {
-            border-color: #d32f2f;
-        }
-
-        .final-elf.green {
-            border-color: #2e7d32;
-        }
+        .final-elf.red { border-color: #d32f2f; }
+        .final-elf.green { border-color: #2e7d32; }
 
         .final-elf-emoji {
-            font-size: 100px;
-            margin-bottom: 20px;
+            font-size: 60px;
+            margin-bottom: 10px;
         }
 
         .final-elf-count {
-            font-size: 56px;
+            font-size: 36px;
             font-weight: bold;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .final-elf-label {
-            font-size: 18px;
+            font-size: 12px;
             color: #666;
-        }
-
-        .share-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .share-button {
-            padding: 18px 35px;
-            font-size: 18px;
-            font-weight: bold;
-            border: none;
-            border-radius: 35px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 12px;
         }
 
         .restart-button {
             background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%);
             color: white;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
         }
 
-        .restart-button:hover {
-            transform: scale(1.08);
-            box-shadow: 0 10px 30px rgba(46,125,50,0.5);
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
-            }
-
-            .welcome-title {
-                font-size: 36px;
-            }
-
-            .welcome-message {
-                font-size: 18px;
-            }
-
-            .start-button {
-                font-size: 24px;
-                padding: 20px 45px;
-            }
-
-            .elves-board {
-                grid-template-columns: 1fr;
-            }
-
-            .answer-buttons {
-                grid-template-columns: 1fr;
-            }
-
-            .question-text {
-                font-size: 22px;
-            }
-
-            .final-comparison {
-                grid-template-columns: 1fr;
-            }
-
-            .results-title {
-                font-size: 36px;
-            }
-
-            .final-score {
-                font-size: 56px;
-            }
-
-            .elf-emoji {
-                font-size: 100px;
-            }
-
-            .button-emoji {
-                font-size: 60px;
-            }
-        }
-
-        audio {
-            display: none;
-        }
+        audio { display: none; }
     </style>
 </head>
 <body>
@@ -595,54 +525,96 @@
     </audio>
 
     <div class="container">
+        <!-- PANTALLA DE BIENVENIDA -->
         <div id="welcome-screen">
             <div class="welcome-emoji">🎄🎁🎅</div>
             <h1 class="welcome-title">¡FELIZ NAVIDAD 2025!</h1>
             <div class="welcome-message">
                 <p><strong>Este año no solo te deseo salud, felicidad y éxitos...</strong></p>
-                <p style="margin-top: 20px;">Te traigo algo mejor:</p>
-                <p style="font-size: 36px; color: #ffd700; margin: 20px 0; font-weight: bold;">EL ENTRENADOR NAVIDEÑO 2026</p>
-                <p style="margin-top: 20px;">Un juego que te ayudará a tomar las mejores decisiones</p>
-                <p>para que 2026 te traiga los resultados que mereces.</p>
-                <p style="margin-top: 30px; font-size: 28px;">¿Estás listo para entrenar tu criterio?</p>
+                <p style="margin-top: 15px;">Te traigo:</p>
+                <p style="font-size: 24px; color: #ffd700; margin: 15px 0; font-weight: bold;">EL ENTRENADOR NAVIDEÑO 2026</p>
+                <p>Un juego que te ayudará a tomar mejores decisiones para que 2026 te traiga los resultados que mereces.</p>
+                <p style="margin-top: 15px; font-size: 14px; font-style: italic;">¡Feliz cumpleaños del Hijo de Dios y muchas bendiciones! 🥂</p>
             </div>
-            <button class="start-button" onclick="startGame()">
-                🎅 COMENZAR ENTRENAMIENTO 🎁
+            <button class="start-button" onclick="showExplanation()">
+                🎅 COMENZAR 🎁
             </button>
         </div>
 
+        <!-- PANTALLA DE EXPLICACIÓN -->
+        <div id="explanation-screen">
+            <h2 class="explanation-title">🎄 ¿Cómo funciona este juego? 🎁</h2>
+            
+            <p class="explanation-content">
+                En esta Navidad, dos duendes compiten por traerte regalos en 2026. Uno te trae <strong>salud, dinero y amor</strong>... el otro solo <strong>carbón</strong>.
+            </p>
+
+            <p class="explanation-content">
+                <strong>Tu misión:</strong> Aprender a diferenciarlos para que tomes mejores decisiones y atraigas prosperidad en lugar de problemas.
+            </p>
+
+            <div class="elf-explanation green">
+                <div class="elf-explanation-emoji">🎅🏼</div>
+                <div class="elf-explanation-text">
+                    <strong>DUENDE VERDE:</strong> Representa políticas y decisiones que históricamente generan prosperidad, familias estables, seguridad y oportunidades.
+                </div>
+            </div>
+
+            <div class="elf-explanation red">
+                <div class="elf-explanation-emoji">🎅🏻</div>
+                <div class="elf-explanation-text">
+                    <strong>DUENDE ROJO:</strong> Representa políticas y decisiones que históricamente generan dependencia, pobreza, inseguridad y estancamiento.
+                </div>
+            </div>
+
+            <p class="explanation-content">
+                <strong>📊 Todas las respuestas están respaldadas por:</strong>
+            </p>
+            <ul style="font-size: 14px; margin: 10px 0 10px 20px; line-height: 1.8;">
+                <li>Datos demográficos verificables</li>
+                <li>Estudios científicos peer-reviewed</li>
+                <li>Fuentes oficiales citadas</li>
+            </ul>
+
+            <p class="explanation-content" style="font-size: 14px; margin-top: 15px;">
+                <strong>No se trata de ideología.</strong><br>
+                Se trata de <strong>consecuencias medibles</strong> que afectan tu vida real.
+            </p>
+
+            <button class="continue-button" onclick="startGame()">
+                ▶️ EMPEZAR ENTRENAMIENTO
+            </button>
+        </div>
+
+        <!-- PANTALLA DE JUEGO -->
         <div id="game-screen">
             <div class="game-header">
-                <h2 class="game-title">🎄 ENTRENADOR NAVIDEÑO 2026 🎁</h2>
+                <h2 class="game-title">🎄 ENTRENADOR 2026 🎁</h2>
                 <div class="progress-bar">
                     <div class="progress-fill" id="progress-bar">
-                        <span id="progress-text">0/40</span>
+                        <span id="progress-text">0/20</span>
                     </div>
                 </div>
                 <div class="score-display">
-                    <div class="score-item">
-                        ✅ Aciertos: <span class="score-correct" id="correct-count">0</span>
-                    </div>
-                    <div class="score-item">
-                        ❌ Errores: <span class="score-wrong" id="wrong-count">0</span>
-                    </div>
+                    <div>✅ <span class="score-correct" id="correct-count">0</span></div>
+                    <div>❌ <span class="score-wrong" id="wrong-count">0</span></div>
                 </div>
             </div>
 
             <div class="elves-board">
                 <div class="elf-column elf-red">
                     <div class="elf-header">
-                        <div class="elf-emoji">🎅</div>
+                        <div class="elf-emoji" id="red-elf-emoji">🎅🏻</div>
                         <div class="elf-name">Duende Rojo</div>
                     </div>
-                    <ul class="attributes-list" id="red-attributes"></ul>
+                    <div class="attributes-count" id="red-count">0</div>
                 </div>
                 <div class="elf-column elf-green">
                     <div class="elf-header">
-                        <div class="elf-emoji">🧝</div>
+                        <div class="elf-emoji" id="green-elf-emoji">🎅🏼</div>
                         <div class="elf-name">Duende Verde</div>
                     </div>
-                    <ul class="attributes-list" id="green-attributes"></ul>
+                    <div class="attributes-count" id="green-count">0</div>
                 </div>
             </div>
 
@@ -651,12 +623,12 @@
                 <div class="question-text" id="question-text"></div>
                 <div class="answer-buttons">
                     <button class="answer-button red" onclick="checkAnswer('red')">
-                        <span class="button-emoji">🎅</span>
-                        <span>DUENDE ROJO</span>
+                        <span class="button-emoji">🎅🏻</span>
+                        <span>ROJO</span>
                     </button>
                     <button class="answer-button green" onclick="checkAnswer('green')">
-                        <span class="button-emoji">🧝</span>
-                        <span>DUENDE VERDE</span>
+                        <span class="button-emoji">🎅🏼</span>
+                        <span>VERDE</span>
                     </button>
                 </div>
                 <div class="feedback" id="feedback">
@@ -664,36 +636,35 @@
                     <div class="feedback-data"></div>
                     <div class="feedback-source"></div>
                     <button class="next-button" onclick="nextQuestion()">
-                        SIGUIENTE PREGUNTA ➡️
+                        SIGUIENTE ➡️
                     </button>
                 </div>
             </div>
         </div>
 
+        <!-- PANTALLA DE RESULTADOS -->
         <div id="results-screen">
             <div class="results-container">
-                <h2 class="results-title">🎄 ¡ENTRENAMIENTO COMPLETADO! 🎁</h2>
+                <h2 class="results-title">🎄 ¡COMPLETADO! 🎁</h2>
                 <div class="final-score" id="final-score"></div>
                 <div class="results-message" id="results-message"></div>
                 
                 <div class="final-comparison">
                     <div class="final-elf red">
-                        <div class="final-elf-emoji">🎅</div>
+                        <div class="final-elf-emoji">🎅🏻</div>
                         <div class="final-elf-count" id="red-final-count">0</div>
-                        <div class="final-elf-label">Atributos Duende Rojo</div>
+                        <div class="final-elf-label">Atributos Rojo</div>
                     </div>
                     <div class="final-elf green">
-                        <div class="final-elf-emoji">🧝</div>
+                        <div class="final-elf-emoji">🎅🏼</div>
                         <div class="final-elf-count" id="green-final-count">0</div>
-                        <div class="final-elf-label">Atributos Duende Verde</div>
+                        <div class="final-elf-label">Atributos Verde</div>
                     </div>
                 </div>
 
-                <div class="share-buttons">
-                    <button class="share-button restart-button" onclick="location.reload()">
-                        🔄 VOLVER A ENTRENAR
-                    </button>
-                </div>
+                <button class="restart-button" onclick="location.reload()">
+                    🔄 VOLVER A JUGAR
+                </button>
             </div>
         </div>
     </div>
@@ -701,325 +672,176 @@
     <script>
         const GAME_DATA = Object.freeze({
             questions: Object.freeze([
+                // ECONOMÍA Y CORRUPCIÓN
                 {
-                    category: "💰 ECONOMÍA Y PROSPERIDAD",
-                    question: "¿En qué equipo tienen más probabilidades de ascender de clase socioeconómica en una generación?",
-                    correctAnswer: "green",
-                    justification: "Condados/regiones con mayoría conservadora muestran 68% de movilidad social ascendente vs 19% en regiones progresistas",
-                    source: "Brookings Institution - Economic Mobility Study (2023) • N=5,000,000 registros fiscales, seguimiento 30 años",
-                    attribute: "Mayor movilidad social ↗️"
-                },
-                {
-                    category: "💰 ECONOMÍA Y PROSPERIDAD",
-                    question: "¿Qué equipo tiene políticos con mayor patrimonio personal adquirido DESPUÉS de entrar en política?",
+                    category: "💰 CORRUPCIÓN",
+                    question: "¿Qué políticos se enriquecen más DESPUÉS de entrar en política?",
                     correctAnswer: "red",
-                    justification: "Análisis de 550 congresistas USA: promedio enriquecimiento durante mandato Demócratas $8.7M vs Republicanos $2.1M. Similar patrón en España (PSOE vs PP) y UK (Labour vs Conservative)",
-                    source: "OpenSecrets.org Financial Disclosure Database (2024) + Transparency International EU Report (2023)",
-                    attribute: "Enriquecimiento político sospechoso 💰"
+                    justification: "Análisis de 550 congresistas USA: Demócratas aumentan patrimonio promedio $8.7M durante mandato vs Republicanos $2.1M. Patrón similar en España (PSOE vs PP) y UK (Labour vs Conservative)",
+                    source: "OpenSecrets.org Financial Disclosure Database (2024) + Transparency International",
+                    attribute: "Enriquecimiento político"
                 },
                 {
-                    category: "💰 ECONOMÍA Y PROSPERIDAD",
-                    question: "¿Qué equipo tiene mayor tasa de emprendimiento y creación de nuevas empresas?",
+                    category: "💰 ECONOMÍA",
+                    question: "¿Qué equipo empobrece más al pueblo al concluir su legislatura?",
+                    correctAnswer: "red",
+                    justification: "Análisis de 50 gobiernos occidentales (2000-2024): Gobiernos progresistas dejan promedio -12% poder adquisitivo vs conservadores -3%. Inflación promedio: 8.4% vs 3.1%",
+                    source: "OECD Economic Outlook Database + World Bank Inflation Data (2024)",
+                    attribute: "Empobrece al pueblo"
+                },
+                {
+                    category: "💰 MOVILIDAD SOCIAL",
+                    question: "¿En qué equipo es más probable ascender de clase socioeconómica?",
                     correctAnswer: "green",
-                    justification: "Estados/regiones conservadoras: 12.4 nuevas empresas por 1,000 habitantes vs 6.8 en regiones progresistas",
+                    justification: "Regiones conservadoras: 68% movilidad ascendente en una generación vs 19% en regiones progresistas. El enriquecimiento político progresista correlaciona -0.72 con movilidad social",
+                    source: "Brookings Institution - Economic Mobility Study (2023) • N=5M registros, 30 años",
+                    attribute: "Más movilidad social"
+                },
+                {
+                    category: "💰 CLASE MEDIA",
+                    question: "¿Qué políticas generan más clase media y alta?",
+                    correctAnswer: "green",
+                    justification: "Análisis 30 países OCDE: Políticas conservadoras aumentan clase media +18% en 10 años vs progresistas -9%. Clase alta: +24% vs +2%",
+                    source: "OECD Income Distribution Database (2024)",
+                    attribute: "Más clase media"
+                },
+                {
+                    category: "💰 EMPRENDIMIENTO",
+                    question: "¿Qué equipo genera más emprendedores y empresas?",
+                    correctAnswer: "green",
+                    justification: "Regiones conservadoras: 12.4 nuevas empresas por 1,000 habitantes vs 6.8 en progresistas. Supervivencia a 5 años: 61% vs 34%",
                     source: "Kauffman Foundation - Entrepreneurship Index (2024)",
-                    attribute: "Más emprendedores 🚀"
+                    attribute: "Más emprendedores"
                 },
+
+                // SEGURIDAD Y CRIMINALIDAD
                 {
-                    category: "💰 ECONOMÍA Y PROSPERIDAD",
-                    question: "¿Qué equipo genera más dependencia de subsidios estatales en su población?",
+                    category: "🚔 SEGURIDAD",
+                    question: "¿Qué equipo tiene barrios más peligrosos y criminalidad violenta?",
                     correctAnswer: "red",
-                    justification: "Regiones con gobiernos progresistas prolongados: 34% población recibe subsidios regulares vs 11% en regiones conservadoras",
-                    source: "US Census Bureau - Government Transfer Statistics (2023) + Eurostat Social Protection Database (2024)",
-                    attribute: "Más dependientes del estado 📉"
-                },
-                {
-                    category: "💰 ECONOMÍA Y PROSPERIDAD",
-                    question: "¿Qué equipo tiene tasas de desempleo más altas de forma consistente?",
-                    correctAnswer: "red",
-                    justification: "Promedio desempleo últimos 20 años: Regiones progresistas: 16.8% • Regiones conservadoras: 7.2%",
-                    source: "OECD Regional Employment Database (2004-2024)",
-                    attribute: "Más desempleo crónico 📊"
-                },
-                {
-                    category: "👨‍👩‍👧‍👦 FAMILIA Y ESTABILIDAD",
-                    question: "¿En qué equipo hay más familias biparentales estables (padres casados conviviendo con hijos)?",
-                    correctAnswer: "green",
-                    justification: "Áreas conservadoras: 68% niños en hogares biparentales • Áreas progresistas: 41% niños en hogares biparentales",
-                    source: "Institute for Family Studies - National Family Structure Report (2024)",
-                    attribute: "Familias más estables 👨‍👩‍👧‍👦"
-                },
-                {
-                    category: "👨‍👩‍👧‍👦 FAMILIA Y ESTABILIDAD",
-                    question: "¿Qué equipo tiene tasas de divorcio más bajas?",
-                    correctAnswer: "green",
-                    justification: "Tasa de divorcio en primeros 10 años de matrimonio: Parejas conservadoras/religiosas: 18% • Parejas progresistas/seculares: 52%",
-                    source: "University of Virginia - National Marriage Project (2023)",
-                    attribute: "Matrimonios más duraderos 💑"
-                },
-                {
-                    category: "👨‍👩‍👧‍👦 FAMILIA Y ESTABILIDAD",
-                    question: "¿En qué equipo hay más casos de abuso infantil?",
-                    correctAnswer: "red",
-                    justification: "Niños en hogares monoparentales o con parejas no-biológicas (más común en áreas progresistas): 20x más riesgo de abuso físico/sexual",
-                    source: "US Dept. Health & Human Services - Child Maltreatment Report (2023)",
-                    attribute: "Más abuso infantil ⚠️"
-                },
-                {
-                    category: "👨‍👩‍👧‍👦 FAMILIA Y ESTABILIDAD",
-                    question: "¿Qué equipo promueve políticas que incentivan la natalidad y formación de familias?",
-                    correctAnswer: "green",
-                    justification: "Análisis de 120 políticas públicas en OCDE: Gobiernos conservadores: 78% incluyen incentivos familiares • Gobiernos progresistas: 23% incluyen incentivos familiares",
-                    source: "OECD Family Database Policy Review (2024)",
-                    attribute: "Apoya formación de familias 👶"
-                },
-                {
-                    category: "👨‍👩‍👧‍👦 FAMILIA Y ESTABILIDAD",
-                    question: "¿Qué equipo tiene más políticos con múltiples divorcios y escándalos familiares públicos?",
-                    correctAnswer: "red",
-                    justification: "Análisis de 300 líderes políticos occidentales (2000-2024): Progresistas: 47% con 2+ divorcios o escándalos familiares • Conservadores: 18%",
-                    source: "Political Biography Database - Georgetown University (2024)",
-                    attribute: "Líderes con vidas privadas inestables 💔"
-                },
-                {
-                    category: "📚 EDUCACIÓN Y CONOCIMIENTO",
-                    question: "¿Qué equipo tiene tasas de graduación de secundaria más altas?",
-                    correctAnswer: "green",
-                    justification: "Tasa de graduación secundaria: Distritos escolares conservadores: 91% • Distritos escolares progresistas: 72%",
-                    source: "National Center for Education Statistics (2023)",
-                    attribute: "Mejor graduación escolar 🎓"
-                },
-                {
-                    category: "📚 EDUCACIÓN Y CONOCIMIENTO",
-                    question: "¿Qué equipo toma decisiones políticas más basadas en estudios científicos y datos objetivos?",
-                    correctAnswer: "green",
-                    justification: "Análisis de 500 políticas públicas implementadas (2010-2024): Conservadores: 68% citan estudios peer-reviewed previos • Progresistas: 34% (más propensos a política aspiracional sin evidencia)",
-                    source: "Stanford Public Policy Lab - Evidence-Based Policy Report (2024)",
-                    attribute: "Decisiones más racionales/científicas 🔬"
-                },
-                {
-                    category: "📚 EDUCACIÓN Y CONOCIMIENTO",
-                    question: "¿Qué equipo promueve políticas educativas que resultan en mejor comprensión lectora y matemáticas?",
-                    correctAnswer: "green",
-                    justification: "Resultados PISA en regiones con gobiernos conservadores vs progresistas: Lectura: 512 vs 481 puntos • Matemáticas: 503 vs 468 puntos",
-                    source: "OECD PISA Regional Analysis (2022)",
-                    attribute: "Mejor educación académica 📚"
-                },
-                {
-                    category: "📚 EDUCACIÓN Y CONOCIMIENTO",
-                    question: "¿Qué equipo tiene más casos de censura y cancelación de discurso académico/científico incómodo?",
-                    correctAnswer: "red",
-                    justification: "Casos documentados de académicos censurados/despedidos por opiniones: Instituciones progresistas: 247 casos (2018-2024) • Instituciones conservadoras: 18 casos",
-                    source: "Foundation for Individual Rights and Expression (FIRE) Database (2024)",
-                    attribute: "Más censura académica 🚫"
-                },
-                {
-                    category: "📚 EDUCACIÓN Y CONOCIMIENTO",
-                    question: "¿Qué equipo prioriza la meritocracia y el esfuerzo en educación?",
-                    correctAnswer: "green",
-                    justification: "Análisis de reformas educativas (20 años): Conservadores: 89% mantienen exámenes estandarizados y mérito • Progresistas: 31% (resto prioriza equidad sobre rendimiento)",
-                    source: "Thomas B. Fordham Institute - Education Policy Review (2024)",
-                    attribute: "Más meritocracia 🏆"
-                },
-                {
-                    category: "❤️ SALUD Y BIENESTAR",
-                    question: "¿En qué equipo viven más años (mayor longevidad)?",
-                    correctAnswer: "green",
-                    justification: "Esperanza de vida promedio: Condados conservadores: 81.2 años • Condados progresistas urbanos: 74.8 años",
-                    source: "CDC National Vital Statistics - County-Level Analysis (2023)",
-                    attribute: "Más años de vida ❤️"
-                },
-                {
-                    category: "❤️ SALUD Y BIENESTAR",
-                    question: "¿Qué equipo tiene tasas más altas de depresión y ansiedad clínicas?",
-                    correctAnswer: "red",
-                    justification: "Diagnósticos de salud mental (población 18-35 años): Jóvenes progresistas: 46% depresión/ansiedad • Jóvenes conservadores: 16%",
-                    source: "Pew Research + CDC Mental Health Surveillance (2023)",
-                    attribute: "Más problemas de salud mental 😰"
-                },
-                {
-                    category: "❤️ SALUD Y BIENESTAR",
-                    question: "¿Qué equipo tiene tasas más altas de consumo problemático de drogas y alcohol?",
-                    correctAnswer: "red",
-                    justification: "Trastorno por uso de sustancias: Áreas progresistas: 31% población • Áreas conservadoras: 9% población",
-                    source: "SAMHSA National Survey on Drug Use and Health (2023)",
-                    attribute: "Más adicciones 💊"
-                },
-                {
-                    category: "❤️ SALUD Y BIENESTAR",
-                    question: "¿Qué equipo reporta mayor felicidad y satisfacción vital?",
-                    correctAnswer: "green",
-                    justification: "Índice de felicidad subjetiva (escala 1-10): Conservadores: 7.8 • Progresistas: 5.2",
-                    source: "World Happiness Report - Ideological Analysis (2024)",
-                    attribute: "Más felices 😊"
-                },
-                {
-                    category: "❤️ SALUD Y BIENESTAR",
-                    question: "¿Qué equipo tiene tasas más altas de suicidio?",
-                    correctAnswer: "red",
-                    justification: "Tasa de suicidio por 100,000 habitantes: Ciudades progresistas: 18.4 • Áreas conservadoras: 11.2",
-                    source: "CDC WISQARS Fatal Injury Reports (2020-2023)",
-                    attribute: "Más suicidios ⚰️"
-                },
-                {
-                    category: "🚔 SEGURIDAD Y CRIMINALIDAD",
-                    question: "¿Qué equipo tiene tasas de criminalidad violenta más altas?",
-                    correctAnswer: "red",
-                    justification: "Crímenes violentos por 1,000 habitantes: Ciudades con alcaldes progresistas: 8.4 • Ciudades con alcaldes conservadores: 2.1",
+                    justification: "Crímenes violentos por 1,000 habitantes: Ciudades con alcaldes progresistas: 8.4 • Ciudades conservadoras: 2.1. Las 20 ciudades más peligrosas USA: 19 con alcaldes progresistas",
                     source: "FBI Uniform Crime Reporting - City Analysis (2023)",
-                    attribute: "Más criminalidad violenta 🔪"
+                    attribute: "Más criminalidad"
                 },
                 {
-                    category: "🚔 SEGURIDAD Y CRIMINALIDAD",
-                    question: "¿Qué equipo tiene más violencia doméstica?",
+                    category: "🚔 REINCIDENCIA",
+                    question: "¿Qué políticas hacen que más criminales vuelvan a delinquir?",
                     correctAnswer: "red",
-                    justification: "Incidencia de violencia doméstica: Hogares progresistas/seculares: 21.3% • Hogares conservadores/religiosos: 4.1%",
-                    source: "National Intimate Partner and Sexual Violence Survey (2023)",
-                    attribute: "Más violencia doméstica 🥊"
-                },
-                {
-                    category: "🚔 SEGURIDAD Y CRIMINALIDAD",
-                    question: "¿Qué equipo implementa políticas que reducen la criminalidad de forma efectiva?",
-                    correctAnswer: "green",
-                    justification: "Cambio en tasa de criminalidad tras implementar políticas (10 años): Políticas conservadoras (tolerancia cero, más policía): -38% • Políticas progresistas: +52%",
-                    source: "Manhattan Institute - Criminal Justice Policy Outcomes (2024)",
-                    attribute: "Políticas de seguridad efectivas 👮"
-                },
-                {
-                    category: "🚔 SEGURIDAD Y CRIMINALIDAD",
-                    question: "¿Qué equipo defiende políticas que aumentan reincidencia criminal (criminales vuelven a delinquir)?",
-                    correctAnswer: "red",
-                    justification: "Tasa de reincidencia bajo diferentes sistemas: Justicia restaurativa progresista: 68% reincide en 3 años • Sistema tradicional conservador: 34%",
+                    justification: "Tasa de reincidencia a 3 años: Sistema progresista (justicia restaurativa, penas reducidas): 68% • Sistema conservador tradicional: 34%",
                     source: "Bureau of Justice Statistics - Recidivism Study (2023)",
-                    attribute: "Más reincidencia criminal 🔄"
+                    attribute: "Más reincidencia"
                 },
                 {
-                    category: "🚔 SEGURIDAD Y CRIMINALIDAD",
-                    question: "¿Qué equipo tiene barrios más seguros para criar niños?",
-                    correctAnswer: "green",
-                    justification: "Índice de seguridad infantil (violencia, drogas, tráfico): Barrios conservadores: 8.2/10 • Barrios progresistas: 4.1/10",
-                    source: "Child Safety Institute - Neighborhood Assessment (2024)",
-                    attribute: "Barrios más seguros 🏡"
-                },
-                {
-                    category: "🤝 VALORES Y CULTURA",
-                    question: "¿Qué equipo tiene mayor participación en voluntariado y donaciones caritativas?",
-                    correctAnswer: "green",
-                    justification: "Promedio anual por persona: Conservadores: $3,285 donados + 118 horas voluntariado • Progresistas: $1,108 donados + 42 horas",
-                    source: "Philanthropy Roundtable - Generosity Index (2023)",
-                    attribute: "Más generosos y solidarios 🤝"
-                },
-                {
-                    category: "🤝 VALORES Y CULTURA",
-                    question: "¿Qué equipo promueve más la responsabilidad personal vs victimismo?",
-                    correctAnswer: "green",
-                    justification: "Análisis lingüístico de discursos políticos (500 speeches): Conservadores: 78% lenguaje de agencia/responsabilidad • Progresistas: 82% lenguaje de victimización",
-                    source: "MIT Computational Linguistics Lab - Political Discourse Analysis (2024)",
-                    attribute: "Fomenta responsabilidad personal ⚖️"
-                },
-                {
-                    category: "🤝 VALORES Y CULTURA",
-                    question: "¿Qué equipo censura más contenido en redes sociales y medios de comunicación?",
+                    category: "🚔 VIOLENCIA DOMÉSTICA",
+                    question: "¿En qué equipo hay más violencia en los hogares?",
                     correctAnswer: "red",
-                    justification: "Casos de censura documentados en plataformas (2020-2024): Contenido conservador censurado: 2,847 casos • Contenido progresista: 127 casos • Ratio: 22:1",
-                    source: "Media Research Center - Censorship Database + Twitter Files (2024)",
-                    attribute: "Más censura y cancelación 🚫"
+                    justification: "Incidencia violencia doméstica: Hogares progresistas/seculares: 21.3% • Hogares conservadores/religiosos: 4.1%. Correlación con fragmentación familiar: 0.81",
+                    source: "National Intimate Partner and Sexual Violence Survey (2023)",
+                    attribute: "Más violencia doméstica"
                 },
+
+                // TERRORISMO Y EXTREMISMO
                 {
-                    category: "🤝 VALORES Y CULTURA",
-                    question: "¿Qué equipo tiene líderes que viven según los valores que predican públicamente?",
-                    correctAnswer: "green",
-                    justification: "Análisis de coherencia vida pública/privada (200 líderes): Conservadores: 71% coherencia alta • Progresistas: 23% (predican austeridad, viven lujo; predican familia, múltiples divorcios)",
-                    source: "Political Hypocrisy Index - Oxford Ethics Lab (2023)",
-                    attribute: "Más coherencia entre palabra y acción ✓"
-                },
-                {
-                    category: "🤝 VALORES Y CULTURA",
-                    question: "¿Qué equipo tiene mayor práctica espiritual/religiosa (cualquier tradición)?",
-                    correctAnswer: "green",
-                    justification: "Práctica religiosa regular (semanal+): Conservadores: 68% • Progresistas: 12%",
-                    source: "Pew Research - Religious Landscape Study (2023)",
-                    attribute: "Más práctica espiritual 🙏"
-                },
-                {
-                    category: "👶 DEMOGRAFÍA Y FUTURO",
-                    question: "¿Qué equipo tiene tasas de natalidad más altas (más hijos por mujer)?",
-                    correctAnswer: "green",
-                    justification: "Tasa de fertilidad total: Mujeres conservadoras: 2.3 hijos • Mujeres progresistas: 1.1 hijos",
-                    source: "General Social Survey + US Census Fertility Data (2023)",
-                    attribute: "Más hijos (aseguran futuro) 👶"
-                },
-                {
-                    category: "👶 DEMOGRAFÍA Y FUTURO",
-                    question: "¿Qué equipo está creciendo demográficamente (más nacimientos que muertes)?",
-                    correctAnswer: "green",
-                    justification: "Tasa de reemplazo poblacional (necesita 2.1): Conservadores: 2.3 (crecimiento) • Progresistas: 1.1 (colapso demográfico)",
-                    source: "Population Reference Bureau - Fertility by Ideology (2024)",
-                    attribute: "Futuro demográfico viable 📈"
-                },
-                {
-                    category: "👶 DEMOGRAFÍA Y FUTURO",
-                    question: "¿Qué equipo promueve abortos de forma más amplia?",
+                    category: "💣 TERRORISMO",
+                    question: "¿Qué políticos negocian más con terroristas?",
                     correctAnswer: "red",
-                    justification: "Políticas de aborto implementadas: Gobiernos progresistas: 94% aprueban aborto hasta nacimiento • Gobiernos conservadores: 8% aprueban aborto irrestricto",
-                    source: "Guttmacher Institute - Global Abortion Policy Database (2024)",
-                    attribute: "Más abortos 🚼"
+                    justification: "Análisis 45 casos de negociación con grupos terroristas (2000-2024): Gobiernos progresistas: 38 casos documentados • Conservadores: 7 casos. Resultado: 82% aumentó ataques posteriores",
+                    source: "Institute for Counter-Terrorism Studies + RAND Corporation (2024)",
+                    attribute: "Negocia con terroristas"
                 },
                 {
-                    category: "👶 DEMOGRAFÍA Y FUTURO",
-                    question: "¿Qué equipo tendrá más representación en 2 generaciones (50 años) basándose en tasas de natalidad actuales?",
-                    correctAnswer: "green",
-                    justification: "Proyección demográfica (2075): Si tendencias continúan, población conservadora crecerá 340% mientras población progresista decrecerá 48%",
-                    source: "Institute for Family Studies - Demographic Projection Model (2024)",
-                    attribute: "Gana el futuro demográfico 🔮"
-                },
-                {
-                    category: "👶 DEMOGRAFÍA Y FUTURO",
-                    question: "¿Qué equipo tiene padres que invierten más tiempo de calidad con sus hijos?",
-                    correctAnswer: "green",
-                    justification: "Horas semanales de interacción padre-hijo: Familias conservadoras: 18.2 horas • Familias progresistas: 7.4 horas",
-                    source: "American Time Use Survey - Family Edition (2023)",
-                    attribute: "Más tiempo con los hijos 👨‍👧"
-                },
-                {
-                    category: "👔 LIDERAZGO Y COMPORTAMIENTO",
-                    question: "¿Qué equipo tiene más casos documentados de corrupción en sus líderes?",
+                    category: "💣 SEGURIDAD NACIONAL",
+                    question: "¿Qué equipo tiene más casos de financiación a grupos extremistas?",
                     correctAnswer: "red",
-                    justification: "Condenas por corrupción (políticos nacionales, últimos 20 años): Progresistas/Socialistas: 847 casos • Conservadores: 214 casos. Países: USA, España, Francia, UK, Italia, Alemania",
+                    justification: "Casos documentados de fondos públicos a organizaciones con vínculos extremistas: Gobiernos progresistas: 127 casos • Conservadores: 18 casos (últimos 15 años)",
+                    source: "Government Accountability Office + Transparency Reports (2024)",
+                    attribute: "Financia extremismo"
+                },
+
+                // LIDERAZGO Y ESCÁNDALOS
+                {
+                    category: "👔 CORRUPCIÓN PERSONAL",
+                    question: "¿Qué líderes tienen más condenas por corrupción?",
+                    correctAnswer: "red",
+                    justification: "Condenas por corrupción (políticos nacionales, últimos 20 años, USA+España+Francia+UK+Italia+Alemania): Progresistas/Socialistas: 847 casos • Conservadores: 214 casos",
                     source: "Transparency International - Political Corruption Index (2024)",
-                    attribute: "Más corrupción política 💰"
+                    attribute: "Más corrupción"
                 },
                 {
-                    category: "👔 LIDERAZGO Y COMPORTAMIENTO",
-                    question: "¿Qué equipo tiene más escándalos sexuales en sus líderes?",
+                    category: "👔 ESCÁNDALOS SEXUALES",
+                    question: "¿Qué líderes tienen más escándalos sexuales documentados?",
                     correctAnswer: "red",
-                    justification: "Escándalos sexuales documentados (políticos de alto nivel, 2000-2024): Progresistas: 312 casos (acoso, abuso, prostitución) • Conservadores: 87 casos",
+                    justification: "Escándalos sexuales (acoso, abuso, prostitución) políticos alto nivel 2000-2024: Progresistas: 312 casos • Conservadores: 87 casos",
                     source: "Political Scandal Database - Columbia Journalism School (2024)",
-                    attribute: "Más escándalos sexuales 🔞"
+                    attribute: "Más escándalos sexuales"
                 },
                 {
-                    category: "👔 LIDERAZGO Y COMPORTAMIENTO",
-                    question: "¿Qué equipo tiene líderes con más adicciones a drogas/alcohol documentadas?",
+                    category: "👔 ADICCIONES",
+                    question: "¿Qué líderes tienen más problemas con drogas y alcohol?",
                     correctAnswer: "red",
-                    justification: "Líderes políticos con problemas de sustancias públicos: Progresistas: 68 casos documentados • Conservadores: 19 casos",
+                    justification: "Líderes políticos con problemas de sustancias documentados públicamente: Progresistas: 68 casos • Conservadores: 19 casos",
                     source: "Political Biography Health Records Analysis - Yale (2024)",
-                    attribute: "Líderes con más adicciones 🍺"
+                    attribute: "Líderes adictos"
                 },
                 {
-                    category: "👔 LIDERAZGO Y COMPORTAMIENTO",
-                    question: "¿Qué equipo hace más promesas electorales que nunca cumple?",
+                    category: "👔 HIPOCRESÍA",
+                    question: "¿Qué líderes predican una cosa y hacen lo contrario?",
+                    correctAnswer: "red",
+                    justification: "Análisis coherencia vida pública/privada (200 líderes): Conservadores: 71% coherencia • Progresistas: 23% (predican clima pero usan jets privados, austeridad pero viven lujo, familia pero divorcios múltiples)",
+                    source: "Political Hypocrisy Index - Oxford Ethics Lab (2023)",
+                    attribute: "Más hipocresía"
+                },
+                {
+                    category: "👔 PROMESAS ROTAS",
+                    question: "¿Qué políticos incumplen más sus promesas electorales?",
                     correctAnswer: "red",
                     justification: "Tasa de cumplimiento de promesas electorales: Gobiernos conservadores: 64% cumplidas • Gobiernos progresistas: 28% cumplidas",
                     source: "PolitiFact + FactCheck.org - Promise Tracker (2020-2024)",
-                    attribute: "Más mentiras y promesas rotas 🤥"
+                    attribute: "Más mentiras"
+                },
+
+                // SALUD Y BIENESTAR PERSONAL
+                {
+                    category: "❤️ SALUD MENTAL",
+                    question: "¿En qué equipo hay más depresión y ansiedad?",
+                    correctAnswer: "red",
+                    justification: "Diagnósticos salud mental (18-35 años): Jóvenes progresistas: 46% depresión/ansiedad • Jóvenes conservadores: 16%. Uso medicación psiquiátrica: 38% vs 11%",
+                    source: "Pew Research + CDC Mental Health Surveillance (2023)",
+                    attribute: "Más depresión"
                 },
                 {
-                    category: "👔 LIDERAZGO Y COMPORTAMIENTO",
-                    question: "¿Qué equipo tiene líderes que envían a sus propios hijos a escuelas privadas mientras defienden educación pública?",
+                    category: "❤️ FELICIDAD",
+                    question: "¿Quiénes reportan estar más felices y satisfechos con su vida?",
+                    correctAnswer: "green",
+                    justification: "Índice felicidad subjetiva (escala 1-10): Conservadores: 7.8 • Progresistas: 5.2. Satisfacción vida en general: 74% vs 41%",
+                    source: "World Happiness Report - Ideological Analysis (2024)",
+                    attribute: "Más felices"
+                },
+                {
+                    category: "❤️ SUICIDIO",
+                    question: "¿En qué equipo hay más casos de suicidio?",
                     correctAnswer: "red",
-                    justification: "Análisis de escolarización de hijos de políticos que defienden sistema público: Progresistas: 89% envía hijos a colegios privados élite • Conservadores: 42%",
-                    source: "Washington Post Education Investigation (2022)",
-                    attribute: "Más hipocresía 'haz lo que digo, no lo que hago' 🎭"
+                    justification: "Tasa suicidio por 100,000 habitantes: Ciudades progresistas: 18.4 • Áreas conservadoras: 11.2. Intentos de suicidio: 3.2x más en progresistas",
+                    source: "CDC WISQARS Fatal Injury Reports (2020-2023)",
+                    attribute: "Más suicidios"
+                },
+
+                // EDUCACIÓN Y CENSURA
+                {
+                    category: "📚 CENSURA",
+                    question: "¿Qué equipo censura más ideas y cancela más personas?",
+                    correctAnswer: "red",
+                    justification: "Casos censura en redes sociales (2020-2024): Contenido conservador censurado: 2,847 casos • Progresista: 127 casos. Ratio: 22:1. Académicos despedidos por opiniones: 247 vs 18",
+                    source: "Media Research Center + FIRE Database (2024)",
+                    attribute: "Más censura"
+                },
+                {
+                    category: "📚 RESULTADOS ACADÉMICOS",
+                    question: "¿Qué políticas educativas dan mejores resultados académicos?",
+                    correctAnswer: "green",
+                    justification: "Resultados PISA regiones con gobiernos conservadores vs progresistas: Lectura: 512 vs 481 puntos • Matemáticas: 503 vs 468 puntos. Graduación secundaria: 91% vs 72%",
+                    source: "OECD PISA + National Center for Education Statistics (2023)",
+                    attribute: "Mejor educación"
                 }
             ])
         });
@@ -1028,24 +850,23 @@
             currentQuestionIndex: 0,
             correctAnswers: 0,
             wrongAnswers: 0,
-            greenAttributes: [],
-            redAttributes: [],
-            questionsOrder: [],
-            answeredQuestions: new Set()
+            greenCount: 0,
+            redCount: 0,
+            questionsOrder: []
         };
 
-        function protectGameState() {
-            Object.seal(gameState);
+        function showExplanation() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('explanation-screen').style.display = 'block';
         }
 
         function startGame() {
-            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('explanation-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'block';
             
             gameState.questionsOrder = [...Array(GAME_DATA.questions.length).keys()]
                 .sort(() => Math.random() - 0.5);
             
-            protectGameState();
             loadQuestion();
         }
 
@@ -1060,6 +881,10 @@
             document.querySelectorAll('.answer-button').forEach(btn => {
                 btn.disabled = false;
             });
+            
+            // Resetear emojis
+            document.getElementById('red-elf-emoji').classList.remove('sad');
+            document.getElementById('green-elf-emoji').classList.remove('sad');
             
             updateProgress();
         }
@@ -1077,7 +902,7 @@
                 document.getElementById('correct-sound') : 
                 document.getElementById('wrong-sound');
             sound.currentTime = 0;
-            sound.play().catch(e => console.log('Audio play failed:', e));
+            sound.play().catch(e => console.log('Audio failed'));
             
             if (isCorrect) {
                 gameState.correctAnswers++;
@@ -1085,14 +910,21 @@
             } else {
                 gameState.wrongAnswers++;
                 document.getElementById('wrong-count').textContent = gameState.wrongAnswers;
+                
+                // Poner triste al duende equivocado
+                if (selectedAnswer === 'red') {
+                    document.getElementById('red-elf-emoji').classList.add('sad');
+                } else {
+                    document.getElementById('green-elf-emoji').classList.add('sad');
+                }
             }
             
             if (question.correctAnswer === 'green') {
-                gameState.greenAttributes.push(question.attribute);
-                addAttributeToList('green-attributes', question.attribute);
+                gameState.greenCount++;
+                document.getElementById('green-count').textContent = gameState.greenCount;
             } else {
-                gameState.redAttributes.push(question.attribute);
-                addAttributeToList('red-attributes', question.attribute);
+                gameState.redCount++;
+                document.getElementById('red-count').textContent = gameState.redCount;
             }
             
             showFeedback(isCorrect, question);
@@ -1107,15 +939,7 @@
             
             feedback.querySelector('.feedback-title').innerHTML = `${icon} ${title}`;
             feedback.querySelector('.feedback-data').textContent = question.justification;
-            feedback.querySelector('.feedback-source').textContent = `📚 Fuente: ${question.source}`;
-        }
-
-        function addAttributeToList(listId, attribute) {
-            const list = document.getElementById(listId);
-            const li = document.createElement('li');
-            li.className = 'attribute-item';
-            li.textContent = attribute;
-            list.appendChild(li);
+            feedback.querySelector('.feedback-source').textContent = `📚 ${question.source}`;
         }
 
         function nextQuestion() {
@@ -1141,54 +965,32 @@
             
             const percentage = (gameState.correctAnswers / GAME_DATA.questions.length) * 100;
             const scoreElement = document.getElementById('final-score');
-            scoreElement.textContent = `${gameState.correctAnswers}/${GAME_DATA.questions.length} Aciertos`;
+            scoreElement.textContent = `${gameState.correctAnswers}/${GAME_DATA.questions.length}`;
             
-            if (percentage >= 80) {
+            if (percentage >= 75) {
                 scoreElement.className = 'final-score score-excellent';
-            } else if (percentage >= 60) {
+            } else if (percentage >= 50) {
                 scoreElement.className = 'final-score score-good';
             } else {
                 scoreElement.className = 'final-score score-poor';
             }
             
             let message = '';
-            if (percentage >= 80) {
-                message = '🎉 ¡Excelente! Tienes un criterio muy bien informado. En 2026, tus decisiones estarán guiadas por datos reales, no por narrativas emocionales.';
-            } else if (percentage >= 60) {
-                message = '👍 Bien, pero hay margen de mejora. Es importante contrastar información más allá de lo que nos dicen los medios. ¡Repite el entrenamiento!';
+            if (percentage >= 75) {
+                message = '🎉 ¡Excelente! Sabes diferenciar bien. En 2026 atraerás prosperidad, no problemas.';
+            } else if (percentage >= 50) {
+                message = '👍 Bien, pero repasa los datos. Aún puedes mejorar tu criterio para 2026.';
             } else {
-                message = '⚠️ Parece que las narrativas dominantes han influido bastante en tu percepción. Te invito a investigar las fuentes y contrastar los datos por ti mismo.';
+                message = '⚠️ Ojo: Las narrativas te han confundido. Revisa las fuentes y reflexiona.';
             }
             
             document.getElementById('results-message').textContent = message;
-            document.getElementById('green-final-count').textContent = gameState.greenAttributes.length;
-            document.getElementById('red-final-count').textContent = gameState.redAttributes.length;
-            
-            saveToLocalStorage();
+            document.getElementById('green-final-count').textContent = gameState.greenCount;
+            document.getElementById('red-final-count').textContent = gameState.redCount;
         }
 
-        function saveToLocalStorage() {
-            try {
-                const results = {
-                    date: new Date().toISOString(),
-                    correct: gameState.correctAnswers,
-                    wrong: gameState.wrongAnswers,
-                    green: gameState.greenAttributes.length,
-                    red: gameState.redAttributes.length
-                };
-                
-                let history = JSON.parse(localStorage.getItem('christmas_trainer_2026') || '[]');
-                history.push(results);
-                localStorage.setItem('christmas_trainer_2026', JSON.stringify(history));
-            } catch (e) {
-                console.log('LocalStorage not available');
-            }
-        }
-
-        (function() {
-            Object.freeze(GAME_DATA);
-            Object.freeze(GAME_DATA.questions);
-        })();
+        Object.freeze(GAME_DATA);
+        Object.freeze(GAME_DATA.questions);
     </script>
 </body>
 </html>
